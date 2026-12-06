@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgetCraft Templates — Ultimate Personal Budget &amp; Expense Tracker 2026</title>
+  <!-- Load Inter font family for crisp financial readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#334155',
+              600: '#475569',
+            },
+            emerald: {
+              500: '#10B981',
+              600: '#059669',
+              50: '#ECFDF5',
+            },
+          },
+          boxShadow: {
+            'card': '0 10px 30px -12px rgba(15, 23, 42, 0.08)',
+            'soft': '0 4px 16px -4px rgba(15, 23, 42, 0.06)',
+            'glow': '0 14px 34px -10px rgba(16, 185, 129, 0.35)',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translate3d(0px, 0px, 0px) scale(1)' },
+              '50%': { transform: 'translate3d(14px, -18px, 0px) scale(1.04)' },
+            },
+            floatReverse: {
+              '0%, 100%': { transform: 'translate3d(0px, 0px, 0px) scale(1)' },
+              '50%': { transform: 'translate3d(-16px, 14px, 0px) scale(1.03)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 10px 24px -6px rgba(16, 185, 129, 0.35)' },
+              '50%': { boxShadow: '0 14px 32px -4px rgba(16, 185, 129, 0.55)' },
+            },
+          },
+          animation: {
+            'float-slow': 'floatSlow 9s ease-in-out infinite',
+            'float-reverse': 'floatReverse 11s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3.2s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and subtle tabular figures for financial numbers */
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom range slider appearance for interactive savings tester */
+    input[type="range"].emerald-slider {
+      accent-color: #10B981;
+    }
+
+    /* Scroll-triggered reveal states */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Interactive card lift & subtle sheen */
+    .interactive-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .interactive-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Button press & icon slide micro-animation */
+    .cta-btn {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .cta-btn:hover {
+      transform: translateY(-2px);
+    }
+    .cta-btn:active {
+      transform: translateY(0) scale(0.985);
+    }
+    .cta-btn .arrow-slide {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta-btn:hover .arrow-slide {
+      transform: translateX(4px);
+    }
+
+    /* Smooth animated progress bar fill */
+    .goal-progress-bar {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle pulse highlight when a calculated number updates */
+    @keyframes valuePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.045); }
+      100% { transform: scale(1); }
+    }
+    .value-pop {
+      animation: valuePop 0.28s ease-out;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .interactive-card,
+      .cta-btn,
+      .cta-btn .arrow-slide,
+      .goal-progress-bar,
+      .animate-float-slow,
+      .animate-float-reverse,
+      .animate-pulse-glow,
+      .value-pop {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-[#0F172A] antialiased selection:bg-emerald-500/15 selection:text-emerald-600">
+
+  <!-- Animated Top Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-slate-100/80 pointer-events-none" aria-hidden="true">
+    <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-[#10B981] via-emerald-400 to-[#0F172A] transition-[width] duration-75 ease-out"></div>
+  </div>
+
+  <!-- 1) CLEAN TOP NAVBAR -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Brand Mark -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none rounded-lg py-1">
+        <span class="w-9 h-9 rounded-lg bg-[#0F172A] flex items-center justify-center text-emerald-500 shadow-sm group-hover:bg-slate-800 group-hover:scale-105 transition-all">
+          <!-- Minimalist geometric ledger icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v18h18" />
+            <path d="M7 14l4-4 3 3 5-6" />
+          </svg>
+        </span>
+        <span class="font-bold text-base sm:text-lg tracking-tight text-[#0F172A]">
+          BudgetCraft <span class="text-slate-500 font-semibold">Templates</span>
+        </span>
+      </a>
+
+      <!-- Secondary Navigation Links (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
+        <a href="#preview" class="hover:text-[#0F172A] transition-colors">Live Preview</a>
+        <a href="#features" class="hover:text-[#0F172A] transition-colors">Features</a>
+        <a href="#included" class="hover:text-[#0F172A] transition-colors">What's Included</a>
+        <a href="#pricing" class="hover:text-[#0F172A] transition-colors">Pricing &amp; FAQ</a>
+      </nav>
+
+      <!-- REPLACE WITH YOUR ACTUAL HOTMART CHECKOUT URL -->
+      <a
+        href="https://go.hotmart.com/W108816092X"
+        data-hotmart-cta
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0F172A] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 shadow-sm whitespace-nowrap"
+      >
+        <span>Get the Tracker</span>
+        <span class="text-emerald-400 font-bold">— $14.99</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2) HERO SECTION + INTERACTIVE LIVE PREVIEW CARD -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-white to-white pt-10 pb-16 sm:pt-14 sm:pb-24 border-b border-slate-100">
+      <!-- Subtle Ambient Floating Gradient Orbs -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-emerald-400/15 blur-3xl animate-float-slow" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute top-40 -left-28 w-72 h-72 rounded-full bg-slate-900/[0.05] blur-3xl animate-float-reverse" aria-hidden="true"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+
+          <!-- Left Column: Value Proposition, CTA & Trust Badges -->
+          <div class="lg:col-span-6 space-y-6 reveal-on-scroll">
+            <div class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200/80 px-3.5 py-1.5 text-xs font-semibold text-emerald-700 shadow-2xs">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
+              </span>
+              2026 Edition • Ready for Microsoft Excel
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold tracking-tight text-[#0F172A] leading-[1.15]">
+              Ultimate Personal Budget &amp; Expense Tracker 2026
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              Track monthly income, expenses, net savings, and financial goals in one clean, automated Excel template—built for clarity, zero clutter, and fast everyday use.
+            </p>
+
+            <!-- Primary CTA Row -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-1">
+              <!-- REPLACE WITH YOUR ACTUAL HOTMART CHECKOUT URL -->
+              <a
+                href="https://go.hotmart.com/W108816092X"
+                data-hotmart-cta
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-btn animate-pulse-glow inline-flex items-center justify-center gap-2 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white font-semibold text-base px-6 py-3.5"
+              >
+                <span>Get Instant Access — $14.99 USD</span>
+                <svg class="w-4 h-4 arrow-slide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="#preview"
+                class="cta-btn inline-flex items-center justify-center rounded-xl bg-white hover:bg-slate-50 text-[#0F172A] border border-slate-200 font-semibold text-sm sm:text-base px-5 py-3.5"
+              >
+                Try Live Interactive Demo
+              </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="interactive-card flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/15 text-[#10B981] flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-[#0F172A]">Instant .XLSX Download</p>
+                  <p class="text-[11px] text-slate-500 leading-snug mt-0.5">Delivered right after checkout</p>
+                </div>
+              </div>
+
+              <div class="interactive-card flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/15 text-[#10B981] flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-[#0F172A]">Unlocked for Editing</p>
+                  <p class="text-[11px] text-slate-500 leading-snug mt-0.5">Full editing in Microsoft Excel</p>
+                </div>
+              </div>
+
+              <div class="interactive-card flex items-start gap-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-3">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/15 text-[#10B981] flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                <div>
+                  <p class="text-xs font-bold text-[#0F172A]">2 English PDF Guides</p>
+                  <p class="text-[11px] text-slate-500 leading-snug mt-0.5">Usage &amp; Read-Only fix included</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Live Preview Card of the 2026 Tracker -->
+          <div id="preview" class="lg:col-span-6 w-full reveal-on-scroll" style="transition-delay: 120ms;">
+            <div class="rounded-2xl bg-white border border-slate-200/90 shadow-card overflow-hidden">
+              <!-- Spreadsheet Window Bar -->
+              <div class="bg-[#0F172A] text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-[#10B981]/20 text-emerald-400 text-xs font-bold">XLS</span>
+                  <span class="text-xs sm:text-sm font-semibold truncate">Ultimate_Personal_Budget_Tracker_2026.xlsx</span>
+                </div>
+                <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                  Interactive Preview
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5 space-y-5">
+                <!-- Month Selector & Interactive Calculator Controls -->
+                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-3.5 sm:p-4 space-y-3.5">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Test Live Numbers</p>
+                      <p class="text-xs text-slate-600">Select a month or type sample figures to watch updates.</p>
+                    </div>
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#0F172A]">
+                      <span>Month:</span>
+                      <select
+                        id="monthSelect"
+                        aria-label="Select month for interactive tracker preview"
+                        class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                      >
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <!-- Income & Expenses Inputs -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label for="incomeInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                        Monthly Income (USD $)
+                      </label>
+                      <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">$</span>
+                        <input
+                          id="incomeInput"
+                          type="number"
+                          min="0"
+                          step="50"
+                          value="4200"
+                          class="w-full rounded-lg border border-slate-300 bg-white pl-7 pr-3 py-1.5 text-sm font-semibold text-[#0F172A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label for="expensesInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                        Monthly Expenses (USD $)
+                      </label>
+                      <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">$</span>
+                        <input
+                          id="expensesInput"
+                          type="number"
+                          min="0"
+                          step="50"
+                          value="2650"
+                          class="w-full rounded-lg border border-slate-300 bg-white pl-7 pr-3 py-1.5 text-sm font-semibold text-[#0F172A] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Optional Allocation Slider -->
+                  <div class="pt-1">
+                    <div class="flex items-center justify-between text-[11px] font-medium text-slate-600 mb-1">
+                      <span>Allocate Net Savings to Goals:</span>
+                      <span id="allocationPercentLabel" class="font-bold text-emerald-600 tabular-nums">50%</span>
+                    </div>
+                    <input
+                      id="allocationSlider"
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="5"
+                      value="50"
+                      aria-label="Allocate percentage of net savings to savings goals"
+                      class="w-full emerald-slider cursor-pointer"
+                    />
+                  </div>
+                </div>
+
+                <!-- Monthly Cash Flow Summary KPIs -->
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Monthly Cash Flow — <span id="activeMonthLabel" class="text-[#0F172A]">January</span>
+                    </h2>
+                    <span class="text-[11px] font-medium text-slate-500">Auto-calculated</span>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2.5">
+                    <div class="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3 transition-colors">
+                      <p class="text-[11px] font-medium text-slate-500">Income</p>
+                      <p id="kpiIncome" class="text-sm sm:text-base font-bold text-[#0F172A] tabular-nums mt-0.5">$4,200</p>
+                    </div>
+                    <div class="rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3 transition-colors">
+                      <p class="text-[11px] font-medium text-slate-500">Expenses</p>
+                      <p id="kpiExpenses" class="text-sm sm:text-base font-bold text-[#0F172A] tabular-nums mt-0.5">$2,650</p>
+                    </div>
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 transition-colors">
+                      <p class="text-[11px] font-semibold text-emerald-700">Net Savings</p>
+                      <p id="kpiNetSavings" class="text-sm sm:text-base font-extrabold text-emerald-600 tabular-nums mt-0.5">+$1,550</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Savings Goals Tracker -->
+                <div>
+                  <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Savings Goals Tracker
+                    </h2>
+                    <span id="goalBoostNote" class="text-[11px] font-semibold text-emerald-600 tabular-nums">
+                      +$775 allocated this month
+                    </span>
+                  </div>
+
+                  <div id="goalsContainer" class="space-y-3">
+                    <!-- Populated & updated smoothly via JavaScript -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) KEY FEATURES GRID -->
+    <section id="features" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal-on-scroll">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-2">Key Features</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            Everything you need to manage your 2026 budget clearly
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Designed to keep everyday money tracking simple, structured, and reliable—without cluttered formulas or confusing tabs.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Feature 1 -->
+          <div class="interactive-card reveal-on-scroll group rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-6 hover:border-emerald-500/40">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-transform duration-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M3 10h18" />
+                <path d="M9 15h2" />
+                <path d="M15 15h2" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#0F172A]">Monthly Cash Flow Summary</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Monitor month-by-month income, expenses, and net savings across all twelve months of 2026 in one organized view.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="interactive-card reveal-on-scroll group rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-6 hover:border-emerald-500/40" style="transition-delay: 80ms;">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-transform duration-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20V10" />
+                <path d="M18 20V4" />
+                <path d="M6 20v-6" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#0F172A]">Savings Goals Tracker</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Track target amounts, saved balances, remaining amounts, progress bars, and goal status for every milestone.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="interactive-card reveal-on-scroll group rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-6 hover:border-emerald-500/40" style="transition-delay: 160ms;">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-transform duration-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="m7 14 4-4 3 3 5-6" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#0F172A]">Visual Income vs. Expenses Chart</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Spot spending trends and surplus months at a glance with a clean visual comparison between monthly income and expenses.
+            </p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="interactive-card reveal-on-scroll group rounded-2xl bg-[#F8FAFC] border border-slate-200/80 p-6 hover:border-emerald-500/40" style="transition-delay: 240ms;">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#10B981] flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-emerald-500/20 transition-transform duration-200">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <path d="M9 15h6" />
+                <path d="M12 12v6" />
+              </svg>
+            </div>
+            <h3 class="text-base font-bold text-[#0F172A]">Ready-to-Edit .XLSX Format</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+              Delivered as a standard unlocked <code>.xlsx</code> file so you can enter your numbers, customize labels, and save freely.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) WHAT'S INCLUDED SECTION -->
+    <section id="included" class="py-16 sm:py-24 bg-[#F8FAFC] border-y border-slate-200/70">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal-on-scroll">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-2">What's Included</p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A]">
+            A complete, frictionless bundle ready from minute one
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Every purchase includes the editable 2026 Excel template plus two clear English PDF guides so you never get stuck opening or editing your file.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Item 1: Unlocked .XLSX -->
+          <div class="interactive-card reveal-on-scroll rounded-2xl bg-white border border-slate-200 p-6 shadow-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 text-xs font-bold">
+                  .XLSX TEMPLATE
+                </span>
+                <span class="text-xs font-semibold text-slate-400">01</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A]">
+                Ultimate Personal Budget &amp; Expense Tracker 2026
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Unlocked Excel workbook featuring monthly cash flow tracking, savings goals progress bars, net savings calculations, and income vs. expenses visualization.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-emerald-600 flex items-center gap-1.5">
+              <span>✓</span> Unlocked for direct editing
+            </div>
+          </div>
+
+          <!-- Item 2: Usage Guide PDF -->
+          <div class="interactive-card reveal-on-scroll rounded-2xl bg-white border border-slate-200 p-6 shadow-soft flex flex-col justify-between" style="transition-delay: 100ms;">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center rounded-md bg-slate-100 text-[#0F172A] border border-slate-200 px-2.5 py-1 text-xs font-bold">
+                  PDF GUIDE • EN
+                </span>
+                <span class="text-xs font-semibold text-slate-400">02</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A]">
+                Spreadsheet Usage Guide (English)
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Clear step-by-step instructions on saving a clean backup copy, logging monthly income and expenses, and updating savings goals smoothly.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-[#0F172A] flex items-center gap-1.5">
+              <span>✓</span> Quick-reference walkthrough included
+            </div>
+          </div>
+
+          <!-- Item 3: Read-Only Fix PDF -->
+          <div class="interactive-card reveal-on-scroll rounded-2xl bg-white border border-slate-200 p-6 shadow-soft flex flex-col justify-between" style="transition-delay: 200ms;">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center rounded-md bg-slate-100 text-[#0F172A] border border-slate-200 px-2.5 py-1 text-xs font-bold">
+                  PDF GUIDE • EN
+                </span>
+                <span class="text-xs font-semibold text-slate-400">03</span>
+              </div>
+              <h3 class="text-lg font-bold text-[#0F172A]">
+                Read-Only Troubleshooting Guide (English)
+              </h3>
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                Practical solutions if Excel or your computer opens a downloaded file in Protected View or Read-Only mode—so you can enable editing in seconds.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-semibold text-[#0F172A] flex items-center gap-1.5">
+              <span>✓</span> Step-by-step unlock checklist
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) PRICING & FAQ SECTION -->
+    <section id="pricing" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Pricing Card -->
+          <div class="lg:col-span-5 reveal-on-scroll">
+            <div class="interactive-card rounded-2xl bg-[#0F172A] text-white p-7 sm:p-8 shadow-card">
+              <span class="inline-block rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold px-3 py-1">
+                One-Time Payment
+              </span>
+              <h2 class="mt-4 text-2xl font-extrabold tracking-tight">
+                Ultimate Personal Budget &amp; Expense Tracker 2026
+              </h2>
+              <p class="mt-2 text-sm text-slate-300">
+                Full template + both English PDF guides with instant digital delivery.
+              </p>
+
+              <div class="mt-6 flex items-baseline gap-2">
+                <span class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums text-white">$14.99</span>
+                <span class="text-sm font-semibold text-emerald-400">USD</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-400">No recurring subscription or hidden monthly fees.</p>
+
+              <ul class="mt-6 space-y-3 text-sm text-slate-200 border-t border-slate-800 pt-6">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-bold">✓</span>
+                  <span>Unlocked <code>.xlsx</code> spreadsheet ready to edit in Excel</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-bold">✓</span>
+                  <span>Monthly cash flow summary, savings goals &amp; visual chart</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-bold">✓</span>
+                  <span>English PDF Usage Guide &amp; Read-Only Fix Guide</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-emerald-400 font-bold">✓</span>
+                  <span>Instant digital delivery via Hotmart</span>
+                </li>
+              </ul>
+
+              <!-- REPLACE WITH YOUR ACTUAL HOTMART CHECKOUT URL -->
+              <a
+                href="https://go.hotmart.com/W108816092X"
+                data-hotmart-cta
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cta-btn animate-pulse-glow mt-7 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#10B981] hover:bg-[#059669] text-white font-bold text-base px-6 py-3.5"
+              >
+                <span>Buy Now — $14.99 USD</span>
+                <svg class="w-4 h-4 arrow-slide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- FAQ Accordion / List -->
+          <div class="lg:col-span-7 space-y-4 reveal-on-scroll" style="transition-delay: 120ms;">
+            </div>
+
+            <div class="space-y-3">
+              <details open class="group rounded-xl bg-[#F8FAFC] border border-slate-200/90 p-5">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] list-none">
+                  <span>Is this a one-time payment of $14.99 USD?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                  Yes. It is a single one-time payment of <strong>$14.99 USD</strong>—there are no monthly subscriptions or recurring charges.
+                </p>
+              </details>
+
+              <details class="group rounded-xl bg-[#F8FAFC] border border-slate-200/90 p-5">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] list-none">
+                  <span>Which spreadsheet software is compatible with the file?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                  The template is built in standard <code>.xlsx</code> format and is compatible with <strong>Microsoft Excel</strong> (Windows and Mac), and can also be opened in spreadsheet apps that support <code>.xlsx</code> files.
+                </p>
+              </details>
+
+              <details class="group rounded-xl bg-[#F8FAFC] border border-slate-200/90 p-5">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] list-none">
+                  <span>How and when will I receive my files after purchasing?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                  Delivery is <strong>instant and digital via Hotmart</strong>. Right after your payment is confirmed, you get immediate access to download the <code>.xlsx</code> tracker and both English PDF guides.
+                </p>
+              </details>
+
+              <details class="group rounded-xl bg-[#F8FAFC] border border-slate-200/90 p-5">
+                <summary class="flex cursor-pointer items-center justify-between gap-4 font-bold text-sm sm:text-base text-[#0F172A] list-none">
+                  <span>What if Excel opens the file in Read-Only mode?</span>
+                  <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                  The spreadsheet file itself is delivered unlocked for editing. If your browser or computer applies a security restriction on download, the included <strong>Read-Only Troubleshooting Guide (PDF)</strong> walks you through enabling editing in a few clicks.
+                </p>
+              </details>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6) CLEAN FOOTER -->
+  <footer class="bg-[#F8FAFC] border-t border-slate-200 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <p class="font-bold text-sm text-[#0F172A]">BudgetCraft Templates</p>
+        <p class="text-xs text-slate-500 mt-1">
+          Clean digital spreadsheet templates for everyday financial organization.
+        </p>
+      </div>
+
+      <div class="text-xs text-slate-600 space-y-1 sm:text-right">
+        <p>
+          <!-- REPLACE WITH YOUR ACTUAL SUPPORT EMAIL ADDRESS -->
+          Support: <a href="mailto:support@your-domain-placeholder.com" class="font-semibold text-[#0F172A] underline decoration-slate-300 underline-offset-2 hover:text-emerald-600 transition-colors">support@your-domain-placeholder.com</a>
+        </p>
+        <p class="text-slate-400">
+          © <span id="copyrightYear">2026</span> BudgetCraft Templates. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Live Preview, Scroll Progress & Reveal Logic -->
+  <script>
+    (function () {
+      // Update copyright year automatically
+      const yearEl = document.getElementById('copyrightYear');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // Top scroll progress bar driven smoothly by scroll position
+      const scrollProgressBar = document.getElementById('scrollProgressBar');
+      function updateScrollProgress() {
+        if (!scrollProgressBar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        scrollProgressBar.style.width = `${progress}%`;
+      }
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      window.addEventListener('resize', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // IntersectionObserver for smooth scroll-triggered reveals
+      const revealElements = document.querySelectorAll('.reveal-on-scroll');
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -30px 0px',
+          }
+        );
+        revealElements.forEach((el) => revealObserver.observe(el));
+      }
+
+      // Helper to trigger a brief value-pop micro-animation on updated numbers
+      function triggerValuePop(el) {
+        if (!el || prefersReducedMotion) return;
+        el.classList.remove('value-pop');
+        void el.offsetWidth; // Reflow to restart CSS animation cleanly
+        el.classList.add('value-pop');
+      }
+
+      // Sample starting figures per month so visitors can explore different months easily
+      const monthPresets = {
+        January:   { income: 4200, expenses: 2650 },
+        February:  { income: 4200, expenses: 2780 },
+        March:     { income: 4450, expenses: 2900 },
+        April:     { income: 4200, expenses: 2520 },
+        May:       { income: 4600, expenses: 2810 },
+        June:      { income: 4350, expenses: 3020 },
+        July:      { income: 4350, expenses: 2740 },
+        August:    { income: 4500, expenses: 2690 },
+        September: { income: 4400, expenses: 2610 },
+        October:   { income: 4550, expenses: 2770 },
+        November:  { income: 4800, expenses: 3150 },
+        December:  { income: 5100, expenses: 3400 },
+      };
+
+      // Base savings goals matching the 2026 tracker preview
+      const baseGoals = [
+        { id: 'emergency',  name: 'Emergency Fund',          target: 6000, saved: 3850, share: 0.35 },
+        { id: 'tech',       name: 'New Tech / Gaming Setup', target: 800,  saved: 520,  share: 0.25 },
+        { id: 'vacation',   name: 'Vacation & Travel Fund',  target: 2500, saved: 1100, share: 0.20 },
+        { id: 'investment', name: 'Investment Portfolio',    target: 5000, saved: 2900, share: 0.20 },
+      ];
+
+      const monthSelect = document.getElementById('monthSelect');
+      const activeMonthLabel = document.getElementById('activeMonthLabel');
+      const incomeInput = document.getElementById('incomeInput');
+      const expensesInput = document.getElementById('expensesInput');
+      const allocationSlider = document.getElementById('allocationSlider');
+      const allocationPercentLabel = document.getElementById('allocationPercentLabel');
+
+      const kpiIncome = document.getElementById('kpiIncome');
+      const kpiExpenses = document.getElementById('kpiExpenses');
+      const kpiNetSavings = document.getElementById('kpiNetSavings');
+      const goalBoostNote = document.getElementById('goalBoostNote');
+      const goalsContainer = document.getElementById('goalsContainer');
+
+      function formatUSD(amount, showSign = false) {
+        const rounded = Math.round(amount);
+        const absFormatted = Math.abs(rounded).toLocaleString('en-US');
+        if (showSign) {
+          if (rounded > 0) return `+$${absFormatted}`;
+          if (rounded < 0) return `-$${absFormatted}`;
+          return '$0';
+        }
+        return rounded < 0 ? `-$${absFormatted}` : `$${absFormatted}`;
+      }
+
+      function renderTracker(animateValues = true) {
+        const income = Math.max(0, Number(incomeInput.value) || 0);
+        const expenses = Math.max(0, Number(expensesInput.value) || 0);
+        const allocationPct = Math.min(100, Math.max(0, Number(allocationSlider.value) || 0));
+        const netSavings = income - expenses;
+
+        // Only positive net savings can boost savings goals
+        const positiveSurplus = Math.max(0, netSavings);
+        const totalAllocatedToGoals = positiveSurplus * (allocationPct / 100);
+
+        const nextIncomeText = formatUSD(income);
+        const nextExpensesText = formatUSD(expenses);
+        const nextNetText = formatUSD(netSavings, true);
+
+        if (kpiIncome.textContent !== nextIncomeText) {
+          kpiIncome.textContent = nextIncomeText;
+          if (animateValues) triggerValuePop(kpiIncome);
+        }
+        if (kpiExpenses.textContent !== nextExpensesText) {
+          kpiExpenses.textContent = nextExpensesText;
+          if (animateValues) triggerValuePop(kpiExpenses);
+        }
+        if (kpiNetSavings.textContent !== nextNetText) {
+          kpiNetSavings.textContent = nextNetText;
+          if (animateValues) triggerValuePop(kpiNetSavings);
+        }
+
+        if (netSavings >= 0) {
+          kpiNetSavings.className = 'text-sm sm:text-base font-extrabold text-emerald-600 tabular-nums mt-0.5';
+        } else {
+          kpiNetSavings.className = 'text-sm sm:text-base font-extrabold text-rose-600 tabular-nums mt-0.5';
+        }
+
+        allocationPercentLabel.textContent = `${allocationPct}%`;
+        goalBoostNote.textContent = totalAllocatedToGoals > 0
+          ? `+${formatUSD(totalAllocatedToGoals)} allocated this month`
+          : 'No surplus allocated';
+
+        // Create goal cards once, then animate progress bar widths smoothly in place
+        if (!goalsContainer.dataset.initialized) {
+          goalsContainer.innerHTML = baseGoals.map((goal) => `
+            <div class="rounded-xl border border-slate-200/80 bg-white p-3 hover:border-slate-300 transition-colors" data-goal-id="${goal.id}">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-[#0F172A]">${goal.name}</span>
+                <span class="font-semibold text-slate-600 tabular-nums" data-goal-amounts></span>
+              </div>
+              <div class="mt-2 h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+                <div
+                  class="goal-progress-bar h-full rounded-full bg-[#10B981]"
+                  style="width: 0%;"
+                  data-goal-bar
+                ></div>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+                <span data-goal-pct>0% complete</span>
+                <span data-goal-remaining></span>
+              </div>
+            </div>
+          `).join('');
+          goalsContainer.dataset.initialized = 'true';
+        }
+
+        baseGoals.forEach((goal) => {
+          const card = goalsContainer.querySelector(`[data-goal-id="${goal.id}"]`);
+          if (!card) return;
+          const boost = totalAllocatedToGoals * goal.share;
+          const currentSaved = Math.min(goal.target, goal.saved + boost);
+          const remaining = Math.max(0, goal.target - currentSaved);
+          const pct = goal.target > 0 ? Math.min(100, Math.round((currentSaved / goal.target) * 100)) : 0;
+
+          const amountsEl = card.querySelector('[data-goal-amounts]');
+          const barEl = card.querySelector('[data-goal-bar]');
+          const pctEl = card.querySelector('[data-goal-pct]');
+          const remainingEl = card.querySelector('[data-goal-remaining]');
+
+          if (amountsEl) {
+            amountsEl.innerHTML = `${formatUSD(currentSaved)} <span class="text-slate-400">/ ${formatUSD(goal.target)}</span>`;
+          }
+          if (barEl) {
+            requestAnimationFrame(() => {
+              barEl.style.width = `${pct}%`;
+            });
+          }
+          if (pctEl) {
+            pctEl.textContent = `${pct}% complete`;
+          }
+          if (remainingEl) {
+            remainingEl.innerHTML = `Remaining: <strong class="text-slate-700">${formatUSD(remaining)}</strong>`;
+          }
+        });
+      }
+
+      monthSelect.addEventListener('change', () => {
+        const selectedMonth = monthSelect.value;
+        activeMonthLabel.textContent = selectedMonth;
+        if (animateValues = true, monthPresets[selectedMonth]) {
+          incomeInput.value = monthPresets[selectedMonth].income;
+          expensesInput.value = monthPresets[selectedMonth].expenses;
+        }
+        renderTracker(true);
+      });
+
+      incomeInput.addEventListener('input', () => renderTracker(true));
+      expensesInput.addEventListener('input', () => renderTracker(true));
+      allocationSlider.addEventListener('input', () => renderTracker(false));
+
+      // Initial render with smooth bar fill on load
+      renderTracker(false);
+    })();
+  </script>
+</body>
+</html>
